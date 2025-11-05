@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoho Bulk Replication Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn.secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn.success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .status-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .status-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .status-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .status-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .tables-section {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .priority {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .priority.high {
+            background: #ffe6e6;
+            color: #d63384;
+        }
+
+        .priority.medium {
+            background: #fff3cd;
+            color: #e67e22;
+        }
+
+        .priority.low {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .log-section {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            word-wrap: break-word;
+        }
+
+        .log-entry.error {
+            color: #ff6b6b;
+        }
+
+        .log-entry.success {
+            color: #51cf66;
+        }
+
+        .log-entry.info {
+            color: #74c0fc;
+        }
+
+        .log-entry.warning {
+            color: #ffa726;
+        }
+
+        .selective-replication {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .table-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .table-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .table-checkbox:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+
+        .table-checkbox input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #ff5252 0%, #d32f2f 100%);
+            transform: scale(1.05);
+        }
+
+        .delete-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .table-management {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .management-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .table-row-with-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* New Simplified Dashboard Styles */
+        .status-bar {
+            display: flex;
+            gap: 20px;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .status-bar .status-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-bar .status-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .status-bar .status-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-box input {
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 1rem;
+            width: 300px;
+            max-width: 100%;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .selection-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover {
+            background: #e9ecef;
+        }
+
+        .selection-info {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .clean-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .clean-table th,
+        .clean-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .clean-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .clean-table tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        .clean-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .clean-table tbody tr.selected {
+            background: #e3f2fd;
+        }
+
+        .table-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .table-status.active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .table-status.inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .message-area {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .message-item {
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .message-item.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .message-item.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .message-item.error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .message-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Real-Time Terminal Console Styles */
+        .terminal-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1e1e1e;
+            border-top: 3px solid #667eea;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .terminal-container.collapsed {
+            transform: translateY(calc(100% - 45px));
+        }
+
+        .terminal-header {
+            background: #2d2d30;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #3e3e42;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .terminal-header:hover {
+            background: #323236;
+        }
+
+        .terminal-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .terminal-status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4caf50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .terminal-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .terminal-btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #ccc;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .terminal-btn:hover {
+            background: #3e3e42;
+            color: #fff;
+            border-color: #667eea;
+        }
+
+        .terminal-btn.active {
+            background: #667eea;
+            color: #fff;
+            border-color: #667eea;
+        }
+
+        .terminal-collapse-btn {
+            background: transparent;
+            border: none;
+            color: #ccc;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 0 5px;
+            transition: transform 0.3s;
+        }
+
+        .terminal-container.collapsed .terminal-collapse-btn {
+            transform: rotate(180deg);
+        }
+
+        .terminal-body {
+            height: 300px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 15px;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            background: #1e1e1e;
+        }
+
+        .terminal-log-entry {
+            margin-bottom: 8px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            animation: slideIn 0.2s ease-out;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .terminal-log-entry .log-time {
+            color: #858585;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+
+        .terminal-log-entry .log-emoji {
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .terminal-log-entry .log-message {
+            flex: 1;
+            color: #d4d4d4;
+        }
+
+        .terminal-log-entry.info {
+            background: rgba(79, 195, 247, 0.1);
+            border-left: 3px solid #4fc3f7;
+        }
+
+        .terminal-log-entry.info .log-message {
+            color: #4fc3f7;
+        }
+
+        .terminal-log-entry.success {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 3px solid #4caf50;
+        }
+
+        .terminal-log-entry.success .log-message {
+            color: #4caf50;
+        }
+
+        .terminal-log-entry.error {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 3px solid #f44336;
+        }
+
+        .terminal-log-entry.error .log-message {
+            color: #f44336;
+        }
+
+        .terminal-log-entry.warning {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 3px solid #ff9800;
+        }
+
+        .terminal-log-entry.warning .log-message {
+            color: #ff9800;
+        }
+
+        .terminal-log-entry.progress {
+            background: rgba(156, 39, 176, 0.1);
+            border-left: 3px solid #9c27b0;
+        }
+
+        .terminal-log-entry.progress .log-message {
+            color: #9c27b0;
+        }
+
+        .terminal-empty {
+            color: #666;
+            text-align: center;
+            padding: 50px 20px;
+            font-style: italic;
+        }
+
+        .terminal-footer {
+            background: #252526;
+            padding: 8px 15px;
+            border-top: 1px solid #3e3e42;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #858585;
+        }
+
+        .terminal-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .terminal-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .terminal-stat-label {
+            color: #858585;
+        }
+
+        .terminal-stat-value {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .terminal-stat-value.success {
+            color: #4caf50;
+        }
+
+        .terminal-stat-value.error {
+            color: #f44336;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .status-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+
+            .table-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .clean-table {
+                font-size: 0.9rem;
+            }
+
+            .clean-table th,
+            .clean-table td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Zoho Bulk Replication</h1>
+            <p>Replicate your Zoho Analytics data to Supabase with ease</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Simple Status Bar -->
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">Service:</span>
+                    <span class="status-value" id="serviceStatus">Loading...</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Tables:</span>
+                    <span class="status-value" id="tablesCount">-</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Zoho:</span>
+                    <span class="status-value" id="zohoStatus">-</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Supabase:</span>
+                    <span class="status-value" id="supabaseStatus">-</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Scheduler:</span>
+                    <span class="status-value" id="schedulerStatus">-</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Zoho Books Language:</span>
+                    <span class="status-value" id="zohoBooksLanguage">-</span>
+                </div>
+            </div>
+
+            <!-- Language Switch Controls -->
+            <div class="action-bar" style="background: #f8f9fa; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <span style="font-weight: 600;">🌐 Language Control:</span>
+                    <button class="btn secondary" onclick="switchLanguage('en')" id="switchEnBtn" style="padding: 5px 15px; font-size: 14px;">
+                        <span>🔤</span> English
+                    </button>
+                    <button class="btn secondary" onclick="switchLanguage('ar')" id="switchArBtn" style="padding: 5px 15px; font-size: 14px;">
+                        <span>🔤</span> Arabic
+                    </button>
+                    <span id="languageSchedule" style="font-size: 12px; color: #6c757d; margin-left: auto;">
+                        Schedule: 11:50 PM → EN | 12:00 AM → Import | 1:00 AM → AR
+                    </span>
+                </div>
+            </div>
+
+            <!-- Table Management Section -->
+            <div class="action-bar" style="background: #e8f4f8; border-radius: 8px; padding: 15px; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                    <span style="font-weight: 600;">📊 Table Management:</span>
+                    <button class="btn secondary" onclick="showAvailableTables()" style="padding: 5px 15px; font-size: 14px;">
+                        <span>➕</span> Add Tables to Schedule
+                    </button>
+                    <button class="btn secondary" onclick="showConfiguredTables()" style="padding: 5px 15px; font-size: 14px;">
+                        <span>📋</span> Manage Scheduled Tables
+                    </button>
+                    <span id="tableManagementStatus" style="font-size: 12px; color: #6c757d; margin-left: auto;">
+                        <span id="configuredTablesCount">0</span> tables scheduled
+                    </span>
+                </div>
+            </div>
+
+            <!-- Simple Action Buttons -->
+            <div class="action-bar">
+                <button class="btn primary" onclick="replicateAll()" id="replicateAllBtn">
+                    <span>🚀</span>
+                    <span>Replicate All Tables</span>
+                    <span class="loading hidden" id="replicateAllLoading"></span>
+                </button>
+                <button class="btn" onclick="replicateSelected()" id="replicateSelectedBtn">
+                    <span>🎯</span>
+                    <span>Replicate Selected</span>
+                    <span class="loading hidden" id="replicateSelectedLoading"></span>
+                </button>
+                <button class="btn secondary" onclick="refreshDashboard()" id="refreshBtn">
+                    <span>🔄</span>
+                    <span>Refresh</span>
+                </button>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="table-controls">
+                <div class="search-box">
+                    <input type="text" id="tableSearch" placeholder="🔍 Search tables..." onkeyup="filterTables()">
+                </div>
+                <div class="selection-controls">
+                    <button class="btn-small" onclick="selectAll()">Select All</button>
+                    <button class="btn-small" onclick="selectNone()">Select None</button>
+                    <span class="selection-info" id="selectionInfo">0 selected</span>
+                </div>
+            </div>
+
+            <!-- Single Clean Table -->
+            <div class="table-container">
+                <table class="clean-table" id="tablesTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAllCheckbox" onchange="toggleAll()"></th>
+                            <th>Table Name</th>
+                            <th>Status</th>
+                            <th>Rows</th>
+                            <th>Priority</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablesBody">
+                        <!-- Table rows will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Simple Status Messages -->
+            <div class="message-area" id="messageArea">
+                <div class="message-item info">Dashboard ready. Select tables and click Replicate to start.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-Time Terminal Console -->
+    <div class="terminal-container" id="terminalContainer">
+        <div class="terminal-header" onclick="toggleTerminal()">
+            <div class="terminal-title">
+                <span class="terminal-status" id="terminalStatus"></span>
+                <span>🖥️ System Console</span>
+                <span id="terminalConnectionStatus" style="font-size: 11px; color: #858585;">Connecting...</span>
+            </div>
+            <div class="terminal-controls">
+                <button class="terminal-btn" onclick="event.stopPropagation(); clearTerminal()">Clear</button>
+                <button class="terminal-btn" id="autoscrollBtn" onclick="event.stopPropagation(); toggleAutoscroll()" class="active">Auto-scroll</button>
+                <button class="terminal-btn" onclick="event.stopPropagation(); downloadLogs()">Download</button>
+                <button class="terminal-collapse-btn" id="terminalCollapseBtn">▼</button>
+            </div>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+            <div class="terminal-empty">
+                Waiting for operations... The console will display real-time logs from backend processes.
+            </div>
+        </div>
+        <div class="terminal-footer">
+            <div class="terminal-stats">
+                <div class="terminal-stat">
+                    <span class="terminal-stat-label">Total:</span>
+                    <span class="terminal-stat-value" id="terminalTotalCount">0</span>
+                </div>
+                <div class="terminal-stat">
+                    <span class="terminal-stat-label">Success:</span>
+                    <span class="terminal-stat-value success" id="terminalSuccessCount">0</span>
+                </div>
+                <div class="terminal-stat">
+                    <span class="terminal-stat-label">Errors:</span>
+                    <span class="terminal-stat-value error" id="terminalErrorCount">0</span>
+                </div>
+                <div class="terminal-stat">
+                    <span class="terminal-stat-label">Warnings:</span>
+                    <span class="terminal-stat-value" id="terminalWarningCount">0</span>
+                </div>
+            </div>
+            <div id="terminalCurrentOp" style="color: #858585; font-size: 11px;">
+                Idle
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple dashboard state management
+        class DashboardState {
+            constructor() {
+                this.tables = [];
+                this.selectedTables = new Set();
+                this.isLoading = false;
+            }
+
+            setTables(tables) {
+                this.tables = tables;
+                this.selectedTables.clear(); // Clear selections when tables reload
+                this.renderTables();
+                this.updateActionButtons();
+            }
+
+            toggleTableSelection(tableName, viewId) {
+                if (this.selectedTables.has(tableName)) {
+                    this.selectedTables.delete(tableName);
+                } else {
+                    this.selectedTables.add(tableName);
+                }
+                this.updateActionButtons();
+                this.log(`${this.selectedTables.has(tableName) ? 'Selected' : 'Deselected'}: ${tableName}`);
+            }
+
+            selectAllTables() {
+                this.tables.forEach(table => this.selectedTables.add(table.tableName));
+                this.updateCheckboxes();
+                this.updateActionButtons();
+                this.log(`All ${this.tables.length} tables selected`);
+            }
+
+            clearAllSelections() {
+                this.selectedTables.clear();
+                this.updateCheckboxes();
+                this.updateActionButtons();
+                this.log('All selections cleared');
+            }
+
+            updateCheckboxes() {
+                document.querySelectorAll('.table-select-checkbox').forEach(checkbox => {
+                    checkbox.checked = this.selectedTables.has(checkbox.value);
+                });
+            }
+
+            updateActionButtons() {
+                const selectedCount = this.selectedTables.size;
+                const replicateSelectedBtn = document.getElementById('replicateSelectedBtn');
+
+                if (replicateSelectedBtn) {
+                    replicateSelectedBtn.disabled = selectedCount === 0;
+                    replicateSelectedBtn.textContent = selectedCount > 0
+                        ? `Replicate Selected (${selectedCount})`
+                        : 'Replicate Selected';
+                }
+            }
+
+            renderTables() {
+                const tbody = document.getElementById('tablesBody');
+                if (!tbody) return;
+
+                tbody.innerHTML = '';
+                this.tables.forEach(table => {
+                    const row = document.createElement('tr');
+                    const isSelected = this.selectedTables.has(table.tableName);
+
+                    row.innerHTML = `
+                        <td class="select-cell">
+                            <input type="checkbox"
+                                   value="${table.tableName}"
+                                   data-view-id="${table.viewId}"
+                                   class="table-select-checkbox"
+                                   ${isSelected ? 'checked' : ''}>
+                        </td>
+                        <td><strong>${table.tableName}</strong></td>
+                        <td>${table.description || 'No description'}</td>
+                        <td>${table.estimatedRows?.toLocaleString() || 'N/A'}</td>
+                        <td><span class="priority ${table.priority || 'medium'}">${(table.priority || 'medium').toUpperCase()}</span></td>
+                        <td><code>${table.viewId}</code></td>
+                        <td class="table-actions">
+                            <button class="delete-btn" onclick="dashboard.removeTable('${table.viewId}', '${table.tableName}')">
+                                🗑️ Remove
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                // Add event listeners to checkboxes
+                document.querySelectorAll('.table-select-checkbox').forEach(checkbox => {
+                    checkbox.addEventListener('change', (e) => {
+                        this.toggleTableSelection(e.target.value, e.target.dataset.viewId);
+                    });
+                });
+            }
+
+            log(message, type = 'info') {
+                const logSection = document.getElementById('logSection');
+                if (!logSection) return;
+
+                const timestamp = new Date().toLocaleTimeString();
+                const logEntry = document.createElement('div');
+                logEntry.className = `log-entry ${type}`;
+                logEntry.textContent = `[${timestamp}] ${message}`;
+                logSection.appendChild(logEntry);
+                logSection.scrollTop = logSection.scrollHeight;
+            }
+
+            async loadTables() {
+                try {
+                    this.log('Loading tables configuration...');
+
+                    const response = await fetch('/tables', {
+                        timeout: 10000 // 10 second timeout
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const data = await response.json();
+
+                    // Validate response structure
+                    if (!data || typeof data !== 'object') {
+                        throw new Error('Invalid response format from server');
+                    }
+
+                    if (data.success) {
+                        // Validate tables array
+                        if (!Array.isArray(data.tables)) {
+                            throw new Error('Invalid tables data received from server');
+                        }
+
+                        // Validate each table has required fields
+                        const validTables = data.tables.filter(table =>
+                            table &&
+                            typeof table === 'object' &&
+                            table.tableName &&
+                            table.viewId
+                        );
+
+                        if (validTables.length !== data.tables.length) {
+                            this.log(`⚠️ Some tables have missing data, loaded ${validTables.length}/${data.tables.length}`, 'warning');
+                        }
+
+                        this.setTables(validTables);
+                        this.log(`✅ Loaded ${validTables.length} tables`, 'success');
+                        await this.refreshStatus();
+                    } else {
+                        const errorMsg = data.error || 'Unknown error from server';
+                        this.log(`❌ Failed to load tables: ${errorMsg}`, 'error');
+                    }
+                } catch (error) {
+                    this.log(`❌ Error loading tables: ${error.message}`, 'error');
+
+                    // Show user-friendly error message based on error type
+                    if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                        this.log('🔌 Check your internet connection and try again', 'error');
+                    } else if (error.message.includes('timeout')) {
+                        this.log('⏱️ Request timed out, please try again', 'error');
+                    }
+                }
+            }
+
+            async refreshStatus() {
+                try {
+                    const response = await fetch('/status', {
+                        timeout: 5000 // 5 second timeout for status
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const status = await response.json();
+
+                    // Validate status response structure
+                    if (!status || typeof status !== 'object') {
+                        throw new Error('Invalid status response from server');
+                    }
+
+                    // Update status indicators with validation
+                    const elements = {
+                        serviceStatus: status.status === 'ready' ? '✅ Ready' : '❌ Not Ready',
+                        tablesCount: (status.configuredTables && typeof status.configuredTables === 'number') ? status.configuredTables : 'N/A',
+                        zohoStatus: (status.environment?.zohoConfigured === true) ? '✅ OK' : '❌ Not Configured',
+                        supabaseStatus: (status.environment?.supabaseConfigured === true) ? '✅ OK' : '❌ Not Configured'
+                    };
+
+                    Object.entries(elements).forEach(([id, value]) => {
+                        const element = document.getElementById(id);
+                        if (element) {
+                            element.textContent = value;
+                        } else {
+                            console.warn(`Status element not found: ${id}`);
+                        }
+                    });
+
+                } catch (error) {
+                    this.log(`❌ Failed to refresh status: ${error.message}`, 'error');
+
+                    // Set error states for status indicators
+                    const errorElements = ['serviceStatus', 'tablesCount', 'zohoStatus', 'supabaseStatus'];
+                    errorElements.forEach(id => {
+                        const element = document.getElementById(id);
+                        if (element) element.textContent = '❌ Error';
+                    });
+                }
+            }
+
+            async replicateAllTables() {
+                // Input validation
+                if (this.tables.length === 0) {
+                    alert('No tables configured for replication. Please add tables first.');
+                    return;
+                }
+
+                if (!confirm('This will replicate ALL configured tables. This may take a long time. Continue?')) {
+                    return;
+                }
+
+                const btn = document.getElementById('replicateAllBtn');
+                this.setButtonLoading(btn, true);
+                this.log('🚀 Starting full replication...');
+
+                try {
+                    const response = await fetch('/replicate', {
+                        method: 'POST',
+                        timeout: 300000 // 5 minute timeout for replication
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+
+                    // Validate result structure
+                    if (!result || typeof result !== 'object') {
+                        throw new Error('Invalid response from replication service');
+                    }
+
+                    if (result.success) {
+                        this.log('✅ Full replication completed!', 'success');
+
+                        // Safely extract metrics with defaults
+                        const exported = result.zohoExport?.successful || 0;
+                        const imported = result.supabaseImport?.totalRecords || 0;
+
+                        this.log(`📊 Exported: ${exported} tables, Imported: ${imported} records`);
+
+                        if (result.duration) {
+                            this.log(`⏱️ Duration: ${Math.round(result.duration)} seconds`);
+                        }
+
+                        // Refresh tables after successful replication
+                        await this.loadTables();
+                    } else {
+                        const errorMsg = result.error || 'Unknown replication error';
+                        this.log(`❌ Replication failed: ${errorMsg}`, 'error');
+
+                        // Show specific error guidance
+                        if (errorMsg.includes('quota') || errorMsg.includes('limit')) {
+                            this.log('💡 Try again later when API quota resets', 'warning');
+                        }
+                    }
+                } catch (error) {
+                    this.log(`❌ Replication error: ${error.message}`, 'error');
+
+                    // User-friendly error messages
+                    if (error.message.includes('timeout')) {
+                        this.log('⏱️ Replication timed out. Large datasets may require longer processing time.', 'warning');
+                    } else if (error.message.includes('network')) {
+                        this.log('🔌 Network error. Check your connection and try again.', 'error');
+                    }
+                } finally {
+                    this.setButtonLoading(btn, false);
+                }
+            }
+
+            async replicateSelectedTables() {
+                const selectedArray = Array.from(this.selectedTables);
+
+                // Input validation
+                if (selectedArray.length === 0) {
+                    alert('Please select at least one table to replicate.');
+                    return;
+                }
+
+                // Validate selected tables still exist in current configuration
+                const validSelections = selectedArray.filter(tableName =>
+                    this.tables.some(table => table.tableName === tableName)
+                );
+
+                if (validSelections.length !== selectedArray.length) {
+                    this.log(`⚠️ ${selectedArray.length - validSelections.length} selected tables are no longer available`, 'warning');
+                    this.selectedTables = new Set(validSelections);
+                    this.updateCheckboxes();
+                    this.updateActionButtons();
+                }
+
+                if (validSelections.length === 0) {
+                    alert('No valid tables selected. Please refresh and try again.');
+                    return;
+                }
+
+                if (!confirm(`Replicate ${validSelections.length} selected tables? This may take some time.`)) {
+                    return;
+                }
+
+                const btn = document.getElementById('replicateSelectedBtn');
+                this.setButtonLoading(btn, true);
+                this.log(`🎯 Starting selective replication for: ${validSelections.join(', ')}`);
+
+                try {
+                    const response = await fetch('/replicate/tables', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ tables: validSelections }),
+                        timeout: 300000 // 5 minute timeout
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+
+                    // Validate result structure
+                    if (!result || typeof result !== 'object') {
+                        throw new Error('Invalid response from selective replication service');
+                    }
+
+                    if (result.success) {
+                        this.log('✅ Selective replication completed!', 'success');
+
+                        // Safely extract metrics
+                        const exported = result.zohoExport?.successful || 0;
+                        const imported = result.supabaseImport?.totalRecords || 0;
+
+                        this.log(`📊 Exported: ${exported} tables, Imported: ${imported} records`);
+
+                        if (result.duration) {
+                            this.log(`⏱️ Duration: ${Math.round(result.duration)} seconds`);
+                        }
+
+                        // Clear selections after successful replication
+                        this.clearAllSelections();
+                        await this.loadTables();
+                    } else {
+                        const errorMsg = result.error || 'Unknown selective replication error';
+                        this.log(`❌ Selective replication failed: ${errorMsg}`, 'error');
+
+                        // Show specific error guidance
+                        if (errorMsg.includes('quota') || errorMsg.includes('limit')) {
+                            this.log('💡 API quota exceeded. Try selecting fewer tables or wait for quota reset', 'warning');
+                        }
+                    }
+                } catch (error) {
+                    this.log(`❌ Selective replication error: ${error.message}`, 'error');
+
+                    // User-friendly error messages
+                    if (error.message.includes('timeout')) {
+                        this.log('⏱️ Replication timed out. Try selecting fewer tables for faster processing.', 'warning');
+                    } else if (error.message.includes('network')) {
+                        this.log('🔌 Network error. Check your connection and try again.', 'error');
+                    }
+                } finally {
+                    this.setButtonLoading(btn, false);
+                }
+            }
+
+            async removeTable(viewId, tableName) {
+                // Input validation
+                if (!viewId || !tableName) {
+                    this.log('❌ Invalid table data for removal', 'error');
+                    return;
+                }
+
+                // Check if this would remove the last table
+                if (this.tables.length <= 1) {
+                    alert('Cannot remove the last table. At least one table must remain configured.');
+                    return;
+                }
+
+                if (!confirm(`Remove "${tableName}" from replication configuration?\n\nThis will stop replicating this table but will not delete existing data.`)) {
+                    return;
+                }
+
+                this.log(`🗑️ Removing ${tableName}...`);
+
+                try {
+                    const response = await fetch(`/api/configure-tables/${encodeURIComponent(viewId)}`, {
+                        method: 'DELETE',
+                        timeout: 10000 // 10 second timeout
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+
+                    // Validate result structure
+                    if (!result || typeof result !== 'object') {
+                        throw new Error('Invalid response from table removal service');
+                    }
+
+                    if (result.success) {
+                        this.log(`✅ Removed ${tableName}`, 'success');
+
+                        // Remove from selected tables if it was selected
+                        this.selectedTables.delete(tableName);
+                        this.updateActionButtons();
+
+                        // Reload tables to reflect changes
+                        await this.loadTables();
+                    } else {
+                        const errorMsg = result.error || 'Unknown removal error';
+                        this.log(`❌ Failed to remove ${tableName}: ${errorMsg}`, 'error');
+                    }
+                } catch (error) {
+                    this.log(`❌ Error removing ${tableName}: ${error.message}`, 'error');
+
+                    // User-friendly error messages
+                    if (error.message.includes('404')) {
+                        this.log('💡 Table may have already been removed. Refreshing...', 'warning');
+                        await this.loadTables();
+                    } else if (error.message.includes('timeout')) {
+                        this.log('⏱️ Removal timed out. Please check if the table was removed and refresh.', 'warning');
+                    }
+                }
+            }
+
+            setButtonLoading(button, loading) {
+                // Validate button element
+                if (!button || typeof button.disabled !== 'boolean') {
+                    console.warn('Invalid button element passed to setButtonLoading');
+                    return;
+                }
+
+                if (loading) {
+                    button.disabled = true;
+                    // Store original text safely
+                    if (!button.dataset.originalText) {
+                        button.dataset.originalText = button.textContent || 'Loading...';
+                    }
+                    button.innerHTML = '<span class="loading-spinner">⏳</span> ' + button.dataset.originalText;
+                } else {
+                    button.disabled = false;
+                    // Restore original text safely
+                    const originalText = button.dataset.originalText || button.textContent.replace(/⏳\s*/, '');
+                    button.textContent = originalText;
+                    // Clean up dataset
+                    delete button.dataset.originalText;
+                }
+            }
+
+            // Utility method for safe DOM element selection
+            safeGetElement(id) {
+                const element = document.getElementById(id);
+                if (!element) {
+                    console.warn(`Element not found: ${id}`);
+                }
+                return element;
+            }
+
+            // Utility method for safe fetch with timeout
+            async safeFetch(url, options = {}) {
+                const defaultTimeout = 10000; // 10 seconds
+                const timeout = options.timeout || defaultTimeout;
+
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), timeout);
+
+                try {
+                    const response = await fetch(url, {
+                        ...options,
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+                    return response;
+                } catch (error) {
+                    clearTimeout(timeoutId);
+                    if (error.name === 'AbortError') {
+                        throw new Error('Request timeout');
+                    }
+                    throw error;
+                }
+            }
+        }
+
+        // Initialize dashboard
+        const dashboard = new DashboardState();
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            dashboard.loadTables();
+
+            // Set up button event listeners
+            const buttons = {
+                'replicateAllBtn': () => dashboard.replicateAllTables(),
+                'replicateSelectedBtn': () => dashboard.replicateSelectedTables(),
+                'refreshBtn': () => dashboard.loadTables(),
+                'selectAllBtn': () => dashboard.selectAllTables(),
+                'clearAllBtn': () => dashboard.clearAllSelections()
+            };
+
+            Object.entries(buttons).forEach(([id, handler]) => {
+                const button = document.getElementById(id);
+                if (button) {
+                    button.addEventListener('click', handler);
+                }
+            });
+
+            dashboard.log('✅ Dashboard initialized', 'success');
+
+            // Load configured tables count
+            loadConfiguredTablesCount();
+        });
+
+        // Language Switching Function
+        async function switchLanguage(language) {
+            try {
+                dashboard.log(`Switching language to ${language}...`);
+
+                const response = await fetch('/api/zoho-books/language', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ language })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    dashboard.log(`✅ Language switched to ${language}`, 'success');
+
+                    // Update the status display
+                    const langDisplay = document.getElementById('zohoBooksLanguage');
+                    if (langDisplay) {
+                        langDisplay.textContent = language.toUpperCase();
+                    }
+                } else {
+                    dashboard.log(`Failed to switch language: ${data.error || data.message}`, 'error');
+                }
+            } catch (error) {
+                dashboard.log(`Error switching language: ${error.message}`, 'error');
+            }
+        }
+
+        // Table Management Functions
+        async function loadConfiguredTablesCount() {
+            try {
+                const response = await fetch('/api/tables/configured');
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('configuredTablesCount').textContent = data.total;
+                }
+            } catch (error) {
+                console.error('Failed to load configured tables count:', error);
+            }
+        }
+
+        async function showAvailableTables() {
+            try {
+                dashboard.log('Fetching available Zoho tables...');
+                const response = await fetch('/api/zoho-tables/available');
+                const data = await response.json();
+
+                if (data.success) {
+                    showTableManagementModal(data.tables, 'available');
+                } else {
+                    dashboard.log(`Failed to fetch tables: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                dashboard.log(`Error fetching tables: ${error.message}`, 'error');
+            }
+        }
+
+        async function showConfiguredTables() {
+            try {
+                dashboard.log('Fetching configured tables...');
+                const response = await fetch('/api/tables/configured');
+                const data = await response.json();
+
+                if (data.success) {
+                    showTableManagementModal(data.tables, 'configured');
+                } else {
+                    dashboard.log(`Failed to fetch configured tables: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                dashboard.log(`Error fetching configured tables: ${error.message}`, 'error');
+            }
+        }
+
+        function showTableManagementModal(tables, mode) {
+            // Remove existing modal if any
+            const existingModal = document.getElementById('tableManagementModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+
+            // Create modal
+            const modal = document.createElement('div');
+            modal.id = 'tableManagementModal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            `;
+
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: white;
+                border-radius: 8px;
+                width: 90%;
+                max-width: 800px;
+                max-height: 80vh;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            `;
+
+            const header = document.createElement('div');
+            header.style.cssText = `
+                padding: 20px;
+                border-bottom: 1px solid #e0e0e0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            `;
+
+            const title = document.createElement('h2');
+            title.textContent = mode === 'available' ? 'Add Tables to Schedule' : 'Manage Scheduled Tables';
+            title.style.margin = '0';
+            header.appendChild(title);
+
+            const closeBtn = document.createElement('button');
+            closeBtn.textContent = '✕';
+            closeBtn.style.cssText = `
+                background: none;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+                color: #666;
+            `;
+            closeBtn.onclick = () => modal.remove();
+            header.appendChild(closeBtn);
+
+            const body = document.createElement('div');
+            body.style.cssText = `
+                padding: 20px;
+                overflow-y: auto;
+                flex: 1;
+            `;
+
+            if (tables.length === 0) {
+                body.innerHTML = `<p style="text-align: center; color: #666;">
+                    ${mode === 'available' ? 'No additional tables available to add.' : 'No tables configured yet.'}
+                </p>`;
+            } else {
+                const tableList = document.createElement('div');
+                tableList.style.cssText = 'display: flex; flex-direction: column; gap: 10px;';
+
+                tables.forEach(table => {
+                    const tableItem = document.createElement('div');
+                    tableItem.style.cssText = `
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        padding: 12px;
+                        border: 1px solid #e0e0e0;
+                        border-radius: 4px;
+                        background: #f8f9fa;
+                    `;
+
+                    const tableInfo = document.createElement('div');
+                    tableInfo.innerHTML = `
+                        <strong>${table.tableName}</strong>
+                        <br>
+                        <small style="color: #666;">${table.description || 'No description'}</small>
+                        <br>
+                        <small style="color: #999;">ID: ${table.viewId}</small>
+                    `;
+
+                    const actionBtn = document.createElement('button');
+                    if (mode === 'available') {
+                        actionBtn.textContent = 'Add to Schedule';
+                        actionBtn.className = 'btn primary';
+                        actionBtn.style.cssText = 'padding: 5px 15px; font-size: 14px;';
+                        actionBtn.onclick = () => addTableToSchedule(table, modal);
+                    } else {
+                        actionBtn.textContent = 'Remove';
+                        actionBtn.className = 'btn secondary';
+                        actionBtn.style.cssText = 'padding: 5px 15px; font-size: 14px; background: #dc3545; color: white;';
+                        actionBtn.onclick = () => removeTableFromSchedule(table, modal);
+                    }
+
+                    tableItem.appendChild(tableInfo);
+                    tableItem.appendChild(actionBtn);
+                    tableList.appendChild(tableItem);
+                });
+
+                body.appendChild(tableList);
+            }
+
+            modalContent.appendChild(header);
+            modalContent.appendChild(body);
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+
+            // Close modal on outside click
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            };
+        }
+
+        async function addTableToSchedule(table, modal) {
+            try {
+                dashboard.log(`Adding ${table.tableName} to schedule...`);
+
+                const response = await fetch('/api/tables/add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        viewId: table.viewId,
+                        tableName: table.tableName,
+                        description: table.description
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    dashboard.log(`✅ ${table.tableName} added to schedule`, 'success');
+                    modal.remove();
+                    dashboard.loadTables();
+                    loadConfiguredTablesCount();
+                } else {
+                    dashboard.log(`Failed to add table: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                dashboard.log(`Error adding table: ${error.message}`, 'error');
+            }
+        }
+
+        async function removeTableFromSchedule(table, modal) {
+            if (!confirm(`Are you sure you want to remove ${table.tableName} from the schedule?`)) {
+                return;
+            }
+
+            try {
+                dashboard.log(`Removing ${table.tableName} from schedule...`);
+
+                const response = await fetch('/api/tables/remove', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        viewId: table.viewId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    dashboard.log(`✅ ${table.tableName} removed from schedule`, 'success');
+                    modal.remove();
+                    dashboard.loadTables();
+                    loadConfiguredTablesCount();
+                } else {
+                    dashboard.log(`Failed to remove table: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                dashboard.log(`Error removing table: ${error.message}`, 'error');
+            }
+        }
+
+        // ===== REAL-TIME TERMINAL CONSOLE =====
+
+        class TerminalConsole {
+            constructor() {
+                this.eventSource = null;
+                this.logs = [];
+                this.maxLogs = 500;
+                this.autoScroll = true;
+                this.isCollapsed = false;
+                this.stats = {
+                    total: 0,
+                    success: 0,
+                    error: 0,
+                    warning: 0
+                };
+            }
+
+            connect() {
+                const url = `${window.location.origin}/api/logs/stream`;
+                this.eventSource = new EventSource(url);
+
+                this.eventSource.onopen = () => {
+                    console.log('✅ Terminal connected to log stream');
+                    this.updateConnectionStatus('Connected', true);
+                };
+
+                this.eventSource.onmessage = (event) => {
+                    try {
+                        const logEntry = JSON.parse(event.data);
+                        this.addLog(logEntry);
+                    } catch (error) {
+                        console.error('Failed to parse log entry:', error);
+                    }
+                };
+
+                this.eventSource.onerror = (error) => {
+                    console.error('❌ Terminal connection error:', error);
+                    this.updateConnectionStatus('Disconnected', false);
+
+                    // Attempt reconnection after 5 seconds
+                    setTimeout(() => {
+                        if (this.eventSource.readyState === EventSource.CLOSED) {
+                            console.log('🔄 Reconnecting to log stream...');
+                            this.connect();
+                        }
+                    }, 5000);
+                };
+            }
+
+            disconnect() {
+                if (this.eventSource) {
+                    this.eventSource.close();
+                    this.eventSource = null;
+                    this.updateConnectionStatus('Disconnected', false);
+                }
+            }
+
+            updateConnectionStatus(status, connected) {
+                const statusEl = document.getElementById('terminalConnectionStatus');
+                if (statusEl) {
+                    statusEl.textContent = status;
+                    statusEl.style.color = connected ? '#4caf50' : '#f44336';
+                }
+            }
+
+            addLog(logEntry) {
+                // Skip heartbeat events
+                if (logEntry.event === 'heartbeat') {
+                    return;
+                }
+
+                this.logs.push(logEntry);
+
+                // Trim logs if exceeding max
+                if (this.logs.length > this.maxLogs) {
+                    this.logs.shift();
+                }
+
+                // Update statistics
+                this.updateStats(logEntry);
+
+                // Render the log entry
+                this.renderLog(logEntry);
+
+                // Update current operation display
+                this.updateCurrentOperation(logEntry);
+
+                // Auto-scroll if enabled
+                if (this.autoScroll) {
+                    this.scrollToBottom();
+                }
+            }
+
+            updateStats(logEntry) {
+                this.stats.total++;
+
+                switch (logEntry.level) {
+                    case 'success':
+                        this.stats.success++;
+                        break;
+                    case 'error':
+                        this.stats.error++;
+                        break;
+                    case 'warning':
+                        this.stats.warning++;
+                        break;
+                }
+
+                // Update UI
+                document.getElementById('terminalTotalCount').textContent = this.stats.total;
+                document.getElementById('terminalSuccessCount').textContent = this.stats.success;
+                document.getElementById('terminalErrorCount').textContent = this.stats.error;
+                document.getElementById('terminalWarningCount').textContent = this.stats.warning;
+            }
+
+            renderLog(logEntry) {
+                const terminalBody = document.getElementById('terminalBody');
+
+                // Remove empty message if present
+                const emptyMsg = terminalBody.querySelector('.terminal-empty');
+                if (emptyMsg) {
+                    emptyMsg.remove();
+                }
+
+                // Create log entry element
+                const logEl = document.createElement('div');
+                logEl.className = `terminal-log-entry ${logEntry.level || 'info'}`;
+
+                const time = new Date(logEntry.timestamp).toLocaleTimeString();
+                const emoji = this.getEmojiForLog(logEntry);
+                const message = logEntry.message || logEntry.event;
+
+                logEl.innerHTML = `
+                    <span class="log-time">${time}</span>
+                    <span class="log-emoji">${emoji}</span>
+                    <span class="log-message">${this.formatMessage(message, logEntry)}</span>
+                `;
+
+                terminalBody.appendChild(logEl);
+            }
+
+            getEmojiForLog(logEntry) {
+                if (logEntry.event) {
+                    if (logEntry.event.includes('start')) return '🚀';
+                    if (logEntry.event.includes('complete') || logEntry.event.includes('end')) return '✅';
+                    if (logEntry.event.includes('failed')) return '❌';
+                    if (logEntry.event.includes('export')) return '📊';
+                    if (logEntry.event.includes('import')) return '💾';
+                    if (logEntry.event.includes('language')) return '🌐';
+                    if (logEntry.event.includes('loaded')) return '📖';
+                    if (logEntry.event.includes('connection')) return '📡';
+                }
+
+                switch (logEntry.level) {
+                    case 'success': return '✅';
+                    case 'error': return '❌';
+                    case 'warning': return '⚠️';
+                    case 'progress': return '⏳';
+                    case 'info':
+                    default: return 'ℹ️';
+                }
+            }
+
+            formatMessage(message, logEntry) {
+                let formatted = message;
+
+                // Add additional context if available
+                if (logEntry.tableName) {
+                    formatted += ` <span style="color: #858585;">(${logEntry.tableName})</span>`;
+                }
+
+                if (logEntry.duration) {
+                    const seconds = (logEntry.duration / 1000).toFixed(2);
+                    formatted += ` <span style="color: #858585;">[${seconds}s]</span>`;
+                }
+
+                if (logEntry.totalRecords) {
+                    formatted += ` <span style="color: #858585;">(${logEntry.totalRecords.toLocaleString()} records)</span>`;
+                }
+
+                return formatted;
+            }
+
+            updateCurrentOperation(logEntry) {
+                const currentOpEl = document.getElementById('terminalCurrentOp');
+                if (!currentOpEl) return;
+
+                if (logEntry.event && logEntry.event.includes('start')) {
+                    currentOpEl.textContent = logEntry.message || 'Operation in progress...';
+                    currentOpEl.style.color = '#4fc3f7';
+                } else if (logEntry.event && (logEntry.event.includes('complete') || logEntry.event.includes('end'))) {
+                    currentOpEl.textContent = 'Idle';
+                    currentOpEl.style.color = '#858585';
+                } else if (logEntry.level === 'error') {
+                    currentOpEl.textContent = 'Error occurred';
+                    currentOpEl.style.color = '#f44336';
+                }
+            }
+
+            scrollToBottom() {
+                const terminalBody = document.getElementById('terminalBody');
+                if (terminalBody) {
+                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                }
+            }
+
+            clear() {
+                this.logs = [];
+                this.stats = {
+                    total: 0,
+                    success: 0,
+                    error: 0,
+                    warning: 0
+                };
+
+                const terminalBody = document.getElementById('terminalBody');
+                if (terminalBody) {
+                    terminalBody.innerHTML = '<div class="terminal-empty">Console cleared. Waiting for operations...</div>';
+                }
+
+                // Update stats display
+                document.getElementById('terminalTotalCount').textContent = '0';
+                document.getElementById('terminalSuccessCount').textContent = '0';
+                document.getElementById('terminalErrorCount').textContent = '0';
+                document.getElementById('terminalWarningCount').textContent = '0';
+            }
+
+            downloadLogs() {
+                const logsText = this.logs.map(log => {
+                    const time = new Date(log.timestamp).toLocaleString();
+                    return `[${time}] [${log.level.toUpperCase()}] ${log.message || log.event}`;
+                }).join('\n');
+
+                const blob = new Blob([logsText], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `zoho-replication-logs-${new Date().toISOString()}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            toggleCollapse() {
+                this.isCollapsed = !this.isCollapsed;
+                const container = document.getElementById('terminalContainer');
+                if (container) {
+                    if (this.isCollapsed) {
+                        container.classList.add('collapsed');
+                    } else {
+                        container.classList.remove('collapsed');
+                    }
+                }
+            }
+
+            toggleAutoscroll() {
+                this.autoScroll = !this.autoScroll;
+                const btn = document.getElementById('autoscrollBtn');
+                if (btn) {
+                    if (this.autoScroll) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                }
+            }
+        }
+
+        // Initialize terminal console
+        const terminal = new TerminalConsole();
+
+        // Global functions for button handlers
+        function toggleTerminal() {
+            terminal.toggleCollapse();
+        }
+
+        function clearTerminal() {
+            terminal.clear();
+        }
+
+        function toggleAutoscroll() {
+            terminal.toggleAutoscroll();
+        }
+
+        function downloadLogs() {
+            terminal.downloadLogs();
+        }
+
+        // Connect terminal on page load
+        window.addEventListener('load', () => {
+            terminal.connect();
+            console.log('🖥️ Terminal console initialized');
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            terminal.disconnect();
+        });
+    </script>
+</body>
+</html>
