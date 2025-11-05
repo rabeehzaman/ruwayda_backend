@@ -22,6 +22,7 @@ SUPABASE_URL=https://rjgdlodnuiopxpfrtgfp.supabase.co
 SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqZ2Rsb2RudWlvcHhwZnJ0Z2ZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIzMzE3NzMsImV4cCI6MjA3NzkwNzc3M30.0J1yqzpWZVznw29EDYNzSuyerVZTUwD9Wm9Euh7QqWM
 SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqZ2Rsb2RudWlvcHhwZnJ0Z2ZwIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2MjMzMTc3MywiZXhwIjoyMDc3OTA3NzczfQ.Nmfn8v1QFlQWH-ZYEFfA0ZWn7GTNYX1T_EgFuRZV73A
 SUPABASE_DB_PASSWORD=2255@Jeddah
+SUPABASE_POOLER_REGION=ap-southeast-2
 
 # Server Configuration
 PORT=3011
@@ -32,17 +33,20 @@ SCHEDULE_TIME=0 1 * * *
 TIMEZONE=Asia/Riyadh
 INCLUDE_HIDDEN_COLUMNS=true
 
-# Zoho Books API Configuration
-ZOHO_BOOKS_ORGANIZATION_ID=891773906
-ZOHO_BOOKS_WORKSPACE_ID=3097791000000004006
-
-# Zoho Analytics OAuth Credentials
+# Zoho Analytics API Configuration (for data replication)
 ZOHO_CLIENT_ID=1000.QRJAMJ4E3OKAD16L7AFNZ2XANJ9CII
 ZOHO_CLIENT_SECRET=bcd11b81e92bb245e0336564cd69b79ad7d73e32ed
 ZOHO_REFRESH_TOKEN=1000.886b58603a287ccf6ff5e20eb00ddfd2.0ff4c41fa9d3c30f5715fe713da64bec
-ZOHO_ORGANIZATION_ID=891944057
+ZOHO_ORG_ID=891944057
 ZOHO_WORKSPACE_ID=3097791000000004006
 ZOHO_REGION=com
+
+# Zoho Books API Configuration (for language switching)
+ZOHO_BOOKS_CLIENT_ID=1000.QRJAMJ4E3OKAD16L7AFNZ2XANJ9CII
+ZOHO_BOOKS_CLIENT_SECRET=bcd11b81e92bb245e0336564cd69b79ad7d73e32ed
+ZOHO_BOOKS_ORGANIZATION_ID=891773906
+ZOHO_BOOKS_REFRESH_TOKEN=1000.886b58603a287ccf6ff5e20eb00ddfd2.0ff4c41fa9d3c30f5715fe713da64bec
+ZOHO_BOOKS_WORKSPACE_ID=3097791000000004006
 ```
 
 ---
@@ -58,6 +62,7 @@ ZOHO_REGION=com
 - **SUPABASE_ANON_KEY**: Anonymous/public key from Supabase dashboard
 - **SUPABASE_SERVICE_ROLE_KEY**: Service role key (has admin access)
 - **SUPABASE_DB_PASSWORD**: Database password (2255@Jeddah)
+- **SUPABASE_POOLER_REGION**: Pooler region for Railway (ap-southeast-2)
 
 ### Server Settings
 - **PORT**: Express server port (3011)
@@ -68,17 +73,20 @@ ZOHO_REGION=com
 - **TIMEZONE**: Timezone for scheduler (Asia/Riyadh)
 - **INCLUDE_HIDDEN_COLUMNS**: Include hidden columns from Zoho (true)
 
-### Zoho Books
-- **ZOHO_BOOKS_ORGANIZATION_ID**: Zoho Books organization ID (891773906)
-- **ZOHO_BOOKS_WORKSPACE_ID**: Zoho Analytics workspace ID (3097791000000004006)
-
-### Zoho Analytics OAuth
+### Zoho Analytics API (Data Replication)
 - **ZOHO_CLIENT_ID**: OAuth client ID (same as original - shared analytics account)
 - **ZOHO_CLIENT_SECRET**: OAuth client secret
-- **ZOHO_REFRESH_TOKEN**: OAuth refresh token
-- **ZOHO_ORGANIZATION_ID**: Zoho Analytics organization ID (891944057)
-- **ZOHO_WORKSPACE_ID**: Workspace ID for Zoho Books Analytics
+- **ZOHO_REFRESH_TOKEN**: OAuth refresh token for analytics API
+- **ZOHO_ORG_ID**: Zoho Analytics organization ID (891944057)
+- **ZOHO_WORKSPACE_ID**: Workspace ID for Zoho Books Analytics (3097791000000004006)
 - **ZOHO_REGION**: Zoho region (com)
+
+### Zoho Books API (Language Switching)
+- **ZOHO_BOOKS_CLIENT_ID**: Same as ZOHO_CLIENT_ID
+- **ZOHO_BOOKS_CLIENT_SECRET**: Same as ZOHO_CLIENT_SECRET
+- **ZOHO_BOOKS_ORGANIZATION_ID**: Zoho Books organization ID (891773906)
+- **ZOHO_BOOKS_REFRESH_TOKEN**: Same as ZOHO_REFRESH_TOKEN
+- **ZOHO_BOOKS_WORKSPACE_ID**: Same as ZOHO_WORKSPACE_ID (3097791000000004006)
 
 ---
 
