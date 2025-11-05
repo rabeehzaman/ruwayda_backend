@@ -1,0 +1,380 @@
+[
+  {
+    "viewId": "3097791000000004097",
+    "tableName": "Accounts",
+    "viewType": "Table",
+    "description": "This table contains the Accounts module data from Zoho Books, Zoho Inventory and Zoho Subscriptions ",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004115",
+    "tableName": "Accrual Transactions",
+    "viewType": "Table",
+    "description": "This table contains the Accural Transaction module data from Zoho Expense, Zoho Books and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004145",
+    "tableName": "Bills",
+    "viewType": "Table",
+    "description": "This table contains the Bill module data form Zoho Books and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004106",
+    "tableName": "Credit Note Items",
+    "viewType": "Table",
+    "description": "This table contains the Credit Notes Item module data from Zoho Books, Zoho Invoice, Zoho Subscription and Zoho Expense",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004105",
+    "tableName": "Credit Notes",
+    "viewType": "Table",
+    "description": "This table contains the Credit Notes module data from Zoho Books, Invoice, Subscription and Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004104",
+    "tableName": "Creditnotes Invoice",
+    "viewType": "Table",
+    "description": "This table contains the Credit Notes Invoice module data. It contains the information on Credits Notes applied to the Invoices.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004258",
+    "tableName": "Customer Addresses",
+    "viewType": "Table",
+    "description": "This table contains the Customer Address data\n",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004300",
+    "tableName": "Customer Contact Persons",
+    "viewType": "Table",
+    "description": "This table contains the Customer Contact Persons data",
+    "folderId": "3097791000000004069",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004103",
+    "tableName": "Customer Payments",
+    "viewType": "Table",
+    "description": "This table contains the Customer Payments module data. It contains the information on Payments made by the Customer.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004095",
+    "tableName": "Customers",
+    "viewType": "Table",
+    "description": "This table contains the Contacts module data form Zoho Books, Zoho Invoice, Zoho Inventory, Zoho Expense and Zoho Subscriptions",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004107",
+    "tableName": "Expenses",
+    "viewType": "Table",
+    "description": "This table contains the Expenses module data from Zoho Books, Zoho Invoice and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004287",
+    "tableName": "FIFO Mapping Table",
+    "viewType": "Table",
+    "description": "This table shows FIFO Mapping details of Zoho Inventory",
+    "folderId": "3097791000000004078",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004296",
+    "tableName": "Inventory Adjustment Items",
+    "viewType": "Table",
+    "description": "This tables shows the Inventory Adjustment Items",
+    "folderId": "3097791000000004078",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004101",
+    "tableName": "Invoice Items",
+    "viewType": "Table",
+    "description": "This table contains the Invoices module data from Zoho Books, Zoho Invoice, Zoho Subscription and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004102",
+    "tableName": "Invoice Payments",
+    "viewType": "Table",
+    "description": "This table contains the Invoice Payments module data. It contains the information on Payments made to Invoices by the Customer.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004325",
+    "tableName": "Invoiced Quotes",
+    "viewType": "Table",
+    "description": "No description",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004100",
+    "tableName": "Invoices",
+    "viewType": "Table",
+    "description": "This table contains the Invoices module data  Zoho Books, Zoho Invoice, Zoho Subscription and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004096",
+    "tableName": "Items",
+    "viewType": "Table",
+    "description": "This table contains the Item module data ",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004282",
+    "tableName": "Payment Refunds",
+    "viewType": "Table",
+    "description": "This table contains the Customer Payment Refunds data",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004110",
+    "tableName": "Payments Made",
+    "viewType": "Table",
+    "description": "This table contains the Vendor Payments module data. It contains the information on Payments made to Vendors.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004261",
+    "tableName": "Projects",
+    "viewType": "Table",
+    "description": "This table contains the Projects data from Zoho Expense, Books, Invoice and Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004144",
+    "tableName": "Purchase Order Items",
+    "viewType": "Table",
+    "description": "This table contains the Purchase Order Item module data from Zoho Books and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004283",
+    "tableName": "Purchase Receive",
+    "viewType": "Table",
+    "description": "This table contains the Purchase Receive module data\n",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004099",
+    "tableName": "Quote Items",
+    "viewType": "Table",
+    "description": "This table contains the Estimate Item module data from Zoho Books, Invoice and Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004098",
+    "tableName": "Quotes",
+    "viewType": "Table",
+    "description": "This table contains the Estimates module data from Zoho Books, Zoho Invoice and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004302",
+    "tableName": "Recurring Expenses",
+    "viewType": "Table",
+    "description": "This table contains the Recurring Expense module data",
+    "folderId": "3097791000000004069",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004192",
+    "tableName": "Reporting Tags",
+    "viewType": "Table",
+    "description": "This table This table shows the Reporting Tags from Zoho Expense",
+    "folderId": "3097791000000004081",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004143",
+    "tableName": "Sales Order Invoice",
+    "viewType": "Table",
+    "description": "This table contains the Sales Order Invoice module data. It contains the information on Sales Order converted to Invoices.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004142",
+    "tableName": "Sales Order Items",
+    "viewType": "Table",
+    "description": "This table contains the Sales Order Item module data.It contains the information on Items that are used to create a Sales Order.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004141",
+    "tableName": "Sales Orders",
+    "viewType": "Table",
+    "description": "This table contains the Sales Order module data from Zoho Books and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004114",
+    "tableName": "Sales Persons",
+    "viewType": "Table",
+    "description": "This table contains the Salesperson module data from Zoho Books, Inventory, Subscription and Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004285",
+    "tableName": "Stock In Flow Table",
+    "viewType": "Table",
+    "description": "This table shows Stock In Flow details of Zoho Inventory",
+    "folderId": "3097791000000004078",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004286",
+    "tableName": "Stock Out Flow Table",
+    "viewType": "Table",
+    "description": "This table shows Stock Out Flow details of Zoho Inventory Table",
+    "folderId": "3097791000000004078",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004170",
+    "tableName": "Taxes",
+    "viewType": "Table",
+    "description": "This table contains the Tax module data ",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004193",
+    "tableName": "Users",
+    "viewType": "Table",
+    "description": "This table shows the Users information from Zoho Books,   Zoho Invoices, Zoho Inventory, Zoho Subscriptions and Zoho Expenses",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004252",
+    "tableName": "Vendor Addresses",
+    "viewType": "Table",
+    "description": "This table contains data related to vendor address from Zoho Books and Zoho Inventory",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004094",
+    "tableName": "Vendor Contact Persons",
+    "viewType": "Table",
+    "description": "This table contains the Vendor Contact Person data",
+    "folderId": "3097791000000004069",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004112",
+    "tableName": "Vendor Credit Refunds",
+    "viewType": "Table",
+    "description": "This table contains the Vendor Credits Refund module data.It contains the information on refunds made for Vendor Credits.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004108",
+    "tableName": "Vendor Credits",
+    "viewType": "Table",
+    "description": "This table contains the Vendor Credits module data",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004113",
+    "tableName": "Vendor Credits Bill",
+    "viewType": "Table",
+    "description": "This table contains the Vendor Credits Bill module data. It contains the information on Items that are used to create a Vendor Credit.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004109",
+    "tableName": "Vendor Payments",
+    "viewType": "Table",
+    "description": "This table contains the Vednor Payments module data. It contains the information on Payments made to the vendors.",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  },
+  {
+    "viewId": "3097791000000004111",
+    "tableName": "Vendors",
+    "viewType": "Table",
+    "description": "This table contains the Vendors module data from Zoho Books and Inventory ",
+    "folderId": "3097791000000004070",
+    "isShared": false,
+    "createdTime": "1751289868933"
+  }
+]

@@ -1,0 +1,29 @@
+🚀 Starting to fetch view IDs from new workspace...
+
+📋 Using organization: New Organization - Zoho Books Analytics
+🌍 Region: com
+📦 Workspace ID: 3097791000000004006
+
+📊 Fetching available tables...
+
+🔄 Refreshing Zoho access token directly...
+✅ Access token refreshed successfully
+🔍 Fetching available tables from Zoho Analytics...
+✅ Found 42 tables in Zoho Analytics
+✅ Found 42 tables in workspace
+
+================================================================================
+VIEW IDs FOR config/tables.js
+================================================================================
+
+
+// Copy these to config/tables.js
+
+❌ Error: Cannot read properties of undefined (reading 'toLowerCase')
+TypeError: Cannot read properties of undefined (reading 'toLowerCase')
+    at /Users/tmr/Desktop/Final Projects/new_org_backend/get-view-ids.js:80:20
+    at Array.filter (<anonymous>)
+    at /Users/tmr/Desktop/Final Projects/new_org_backend/get-view-ids.js:79:37
+    at Array.forEach (<anonymous>)
+    at fetchViewIds (/Users/tmr/Desktop/Final Projects/new_org_backend/get-view-ids.js:77:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
